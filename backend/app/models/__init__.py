@@ -1,0 +1,31 @@
+from app.models.entities import (
+    AnalisisTecnica,
+    DetalleEntrenamiento,
+    DetalleRutina,
+    Ejercicio,
+    Entrenamiento,
+    ObjetivoPersonal,
+    PerfilFitness,
+    Progreso,
+    RecomendacionIA,
+    Rutina,
+    SerieEntrenamiento,
+    SesionUsuario,
+    Usuario,
+)
+
+__all__ = [
+    "AnalisisTecnica",
+    "DetalleEntrenamiento",
+    "DetalleRutina",
+    "Ejercicio",
+    "Entrenamiento",
+    "ObjetivoPersonal",
+    "PerfilFitness",
+    "Progreso",
+    "RecomendacionIA",
+    "Rutina",
+    "SerieEntrenamiento",
+    "SesionUsuario",
+    "Usuario",
+]

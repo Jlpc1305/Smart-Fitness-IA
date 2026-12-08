@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: smartfitness
+      POSTGRES_USER: smartfitness
+      POSTGRES_PASSWORD: smartfitness
+    ports: ["5432:5432"]
+    volumes:
+      - ./database/postgresql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - pgdata:/var/lib/postgresql/data
+
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes:
+      - ./database/mongodb/init.js:/docker-entrypoint-initdb.d/01-init.js:ro
+      - mongodata:/data/db
+
+volumes:
+  pgdata:
+  mongodata:

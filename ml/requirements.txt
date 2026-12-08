@@ -1,0 +1,37 @@
+# Dependencias del modulo de entrenamiento ML.
+#
+# IMPORTANTE: mediapipe suele publicar wheels para Python 3.10-3.12. El backend
+# de este proyecto usa Python 3.14; para extraer landmarks crea un entorno
+# separado con Python 3.11 o 3.12. El contrato de pose y sus pruebas no necesitan
+# ninguna de estas dependencias.
+#
+# Instalacion recomendada (PowerShell, desde la raiz):
+#   py -3.12 -m venv ml/.venv
+#   ml\.venv\Scripts\python.exe -m pip install --upgrade pip
+#   ml\.venv\Scripts\python.exe -m pip install -r ml/requirements.txt
+#
+# En Kaggle, PyTorch y scikit-learn ya vienen instalados; solo hace falta el CSV.
+
+numpy>=1.26,<3.0
+scikit-learn>=1.4,<2.0
+pandas>=2.1,<3.0
+joblib>=1.3,<2.0
+PyYAML>=6.0,<7.0
+matplotlib>=3.8,<4.0
+
+# Extraccion de landmarks (entorno Python 3.11/3.12 recomendado)
+mediapipe>=0.10.14,<0.11
+opencv-python-headless>=4.8,<5.0
+
+# MLP. En local instala la build de CPU si no hay GPU:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+# La version concreta de CUDA la elige el usuario; no se fija aqui para no
+# descargar gigabytes equivocados.
+torch>=2.2,<3.0
+
+# Exportacion opcional a ONNX (torch >=2.5 puede pedir onnxscript)
+onnx>=1.16,<2.0
+onnxscript>=0.1,<1.0
+
+# Pruebas
+pytest>=8.0,<9.0

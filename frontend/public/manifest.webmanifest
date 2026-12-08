@@ -1,0 +1,9 @@
+{
+  "name": "Smart Fitness AI",
+  "short_name": "SmartFitness",
+  "start_url": "/inicio",
+  "display": "standalone",
+  "background_color": "#0a122a",
+  "theme_color": "#10b981",
+  "description": "Entrenamiento inteligente, progreso y análisis técnico con IA"
+}

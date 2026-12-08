@@ -1,0 +1,57 @@
+# Configuracion reproducible del experimento ML-01.
+#
+# Uso:
+#   python -m ml.training.train --config ml/configs/training_v1.yaml
+#
+# Las rutas relativas se resuelven desde la raiz del repositorio.
+
+experiment:
+  name: squat-pose-v1
+  seed: 42
+
+dataset:
+  path: ml/artifacts/dataset.csv
+  manifest: ml/artifacts/manifest.json
+  classes: ml/artifacts/classes.json
+
+split:
+  train: 0.70
+  validation: 0.15
+  test: 0.15
+  # Respeta train/test oficial de Zenodo si existe. Para Mendeley no hay
+  # source_split y se agrupa por participant_id.
+  keep_source_split: true
+  stratify: true
+
+models:
+  random_forest: true
+  mlp: true
+
+# Modelo base. class_weight=balanced compensa clases desbalanceadas sin tocar
+# las features.
+random_forest:
+  n_estimators: 300
+  max_depth: null
+  min_samples_leaf: 2
+  min_samples_split: 2
+  max_features: sqrt
+  class_weight: balanced
+  n_jobs: -1
+
+# Primera red neuronal propia. Consume exactamente 99 features normalizadas.
+# No se anade scaler: la normalizacion es el contrato pose-vector-3a.1.
+mlp:
+  hidden_dims: [128, 64]
+  dropout: 0.2
+  epochs: 80
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 10
+  class_weight: balanced
+  device: auto
+
+output:
+  dir: ml/artifacts/run_v1
+  save_plots: true
+  export_onnx: false

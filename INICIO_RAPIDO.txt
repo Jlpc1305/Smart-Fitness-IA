@@ -1,0 +1,164 @@
+SMART FITNESS AI - INICIO RÁPIDO
+
+1) BACKEND
+   cd backend
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   copy .env.example .env
+
+   Edita .env y coloca tu GEMINI_API_KEY.
+   El archivo .env no se comparte ni se versiona.
+
+   python -m uvicorn app.main:app --reload --port 8000
+
+   Comprueba: http://localhost:8000/api/health
+   - "mode": "gemini"  -> clave configurada
+   - "mode": "demo"    -> respaldo sin clave
+
+2) FRONTEND
+   Abre otra terminal:
+   cd frontend
+   npm install
+   npm run dev
+
+3) Abre http://localhost:5173/login
+   - Si no hay sesión, cualquier ruta privada redirige a /login.
+   - Crea tu primera cuenta real en /registro.
+   - "Entrar en modo demostración" es una sesión separada, sin credenciales.
+
+POSTGRESQL (FASES 2A, 2B.1 Y 2B.2)
+   Requiere Docker Desktop en ejecución.
+
+   Desde la raíz del proyecto:
+     docker compose up -d postgres
+     docker compose ps postgres
+
+   Migraciones (desde backend):
+     cd backend
+     .venv\Scripts\Activate.ps1
+     $env:DATABASE_URL = "postgresql+psycopg://smartfitness:smartfitness@localhost:5432/smartfitness"
+     .\.venv\Scripts\alembic.exe upgrade head
+     .\.venv\Scripts\alembic.exe current
+     .\.venv\Scripts\alembic.exe check
+
+   Debe mostrar: 0004_personal_data (head)
+   y: No new upgrade operations detected.
+
+   Autenticación:
+   - Contraseñas Argon2id; nunca texto plano.
+   - Cookie de sesión sf_session HttpOnly.
+   - Cookie CSRF sf_csrf + cabecera X-CSRF-Token.
+   - Las sesiones viven en la tabla sesion_usuario.
+
+   Persistencia personal (2B.2):
+   - GET/POST /api/routines y GET/PUT /api/routines/{id}
+   - GET /api/exercises
+   - GET/POST /api/workouts y GET /api/workouts/{id}
+   - GET /api/progress/summary
+   - El id_usuario sale de la cookie de sesión, nunca del cuerpo React.
+   - Las rutinas nuevas archivan la versión activa anterior; no se borran.
+   - Los entrenamientos guardan series individuales y usan client_request_id
+     para no duplicarse en reintentos.
+   - Las métricas del dashboard se calculan con fórmulas documentadas en
+     backend/app/personal/service.py. Sin datos suficientes se muestra "—".
+
+   Registrar la primera cuenta:
+   1. Abre http://localhost:5173/registro
+   2. Completa los 4 pasos (contraseña de 8+ caracteres).
+   3. Al terminar, la sesión se inicia automáticamente.
+
+   Verificar en PostgreSQL:
+     docker compose exec postgres psql -U smartfitness -d smartfitness -c "SELECT id_usuario, nombre, email, left(password_hash, 10) AS hash_prefijo FROM usuario ORDER BY id_usuario DESC LIMIT 5;"
+     El hash debe empezar por $argon2id$
+     docker compose exec postgres psql -U smartfitness -d smartfitness -c "SELECT id_sesion, id_usuario, expira_en, revocado_en FROM sesion_usuario ORDER BY id_sesion DESC LIMIT 5;"
+     docker compose exec postgres psql -U smartfitness -d smartfitness -c "SELECT id_rutina, id_usuario, nombre, version, estado, fecha_fin FROM rutina ORDER BY id_usuario, version;"
+     docker compose exec postgres psql -U smartfitness -d smartfitness -c "SELECT id_entrenamiento, id_usuario, id_rutina, client_request_id, fecha, duracion_real, estado FROM entrenamiento ORDER BY id_entrenamiento DESC LIMIT 10;"
+     docker compose exec postgres psql -U smartfitness -d smartfitness -c "SELECT d.id_entrenamiento, e.nombre, s.numero_serie, s.reps, s.carga, s.rpe, s.descanso FROM serie_entrenamiento s JOIN detalle_entrenamiento d ON d.id_detalle_entrenamiento = s.id_detalle_entrenamiento JOIN ejercicio e ON e.id_ejercicio = d.id_ejercicio ORDER BY d.id_entrenamiento DESC, s.numero_serie;"
+
+   Prueba manual con dos usuarios:
+     1. Registra usuario.a@example.com y usuario.b@example.com.
+     2. Con A crea rutina y finaliza un entrenamiento con varias series.
+     3. Entra con B: debe ver estado vacío, sin datos de A.
+     4. Intenta abrir con B la rutina/entrenamiento de A: debe dar 404.
+     5. Vuelve con A: la rutina y el historial deben seguir en PostgreSQL.
+     6. Repite un POST /api/workouts con el mismo client_request_id:
+        no debe crear una fila duplicada.
+
+PRUEBAS EN WINDOWS
+   Backend (43 pruebas: contrato + PostgreSQL + autenticación + datos personales):
+     cd backend
+     .venv\Scripts\activate
+     pip install -r requirements-dev.txt
+     python -m pytest tests -q
+
+     Las pruebas usan smartfitness_test (aislada) y solo aceptan localhost.
+     Si PostgreSQL no está disponible, se omiten las de integración.
+
+   Frontend (81 pruebas):
+     cd frontend
+     npm test
+     npm run build
+
+   Auditoría:
+     cd frontend
+     npm audit
+     Quedan 5 vulnerabilidades (3 moderadas, 2 críticas) que requieren
+     actualizaciones mayores; no uses npm audit fix --force sin probar.
+
+MODO DEMO
+- Se elige explícitamente desde /login y no crea sesión autenticada.
+- El perfil, la rutina y el historial de ejemplo se guardan solo en este navegador (localStorage).
+- En modo demo NO se llama a /api/routines, /api/workouts ni /api/progress/summary;
+  PostgreSQL no se modifica.
+- En sesión real, perfil, rutina, entrenamientos y métricas vienen de PostgreSQL.
+- La barra superior indica IA CONFIGURADA, MODO DEMO o SIN BACKEND, y distingue DEMO de SESIÓN REAL.
+- En Análisis IA verás MEDICIÓN REAL, SIN PERSONA, VISIBILIDAD INSUFICIENTE, ANÁLISIS EN PAUSA o el EJEMPLO DEMO ilustrativo. El conteo es experimental.
+- En Progreso, el historial distingue sesiones DEMO y POSTGRESQL.
+
+IMPORTACIÓN DE DATOS LOCALES
+- No es automática. Si existe sf_routine en localStorage durante una sesión real,
+  Mi Plan muestra una tarjeta para revisar la rutina y confirmar la importación.
+- Se valida antes de enviar, se evita duplicados y se puede cancelar.
+- El dato local NO se borra hasta que PostgreSQL confirma el guardado.
+- El historial antiguo del navegador no se importa porque las versiones previas
+  no lo persistían en localStorage.
+
+IA REAL:
+- IA Coach
+- Generación de rutina
+- Análisis de progreso
+
+VISIÓN (FASE 3A):
+- En Análisis IA hay dos modos que reutilizan el mismo MediaPipe:
+  "Tren superior (diagnóstico)" y "Sentadillas (cuerpo completo)".
+- Tren superior: dibuja cabeza, hombros, codos, muñecas y caderas opcionales.
+  No exige rodillas ni tobillos. Calcula ángulos hombro → codo → muñeca y
+  muestra un panel con cámara, modelo, inferencia, pose, articulaciones, FPS,
+  frames, visibilidad por punto y error técnico.
+- Activa la cámara y pulsa "Iniciar análisis": MediaPipe procesa frames continuos
+  a 15 FPS y dibuja el esqueleto real.
+- En sentadillas calcula ángulos de rodilla y cuenta repeticiones con reglas
+  experimentales. El botón "Reiniciar conteo" solo aparece en ese modo.
+- Permitido: cambiar de modo, iniciar, pausar, reanudar, detener análisis,
+  espejo, nueva sesión y exportar JSON.
+- El vector de sentadillas sigue siendo de 99 valores. El modo diagnóstico
+  guarda un vector propio de 21 valores; el de 99 solo aparece si los 33
+  landmarks son finitos. Las piernas no se rellenan con ceros.
+- El botón "Exportar JSON" guarda el dataset en tu equipo solo cuando lo pulsas.
+  No se graba vídeo ni se guardan landmarks de forma persistente.
+- No existe todavía una MLP/LSTM entrenada; no se muestra precisión inventada.
+- No se ha validado con una cámara física en el entorno de desarrollo. Las
+  pruebas A–F deben ejecutarse manualmente en Windows.
+- Detalles: docs/POSE_PIPELINE.md.
+
+BASES:
+- PostgreSQL 16 con SQLAlchemy + Alembic (fases 2A, 2B.1 y 2B.2).
+- MongoDB 7 preparado, pero no conectado en esta fase.
+- Para levantar ambas: docker compose up -d
+- Para esta fase basta: docker compose up -d postgres
+
+SEGURIDAD:
+- Si tu clave de Gemini llegó a compartirse o copiarse fuera de tu equipo,
+  revócala en Google AI Studio y genera una nueva.
+- No publiques backend/.env.

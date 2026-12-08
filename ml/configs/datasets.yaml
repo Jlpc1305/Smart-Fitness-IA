@@ -1,0 +1,101 @@
+# Procedencia y estructura de los datasets publicos evaluados.
+#
+# Este archivo es documental: build_dataset.py usa --dataset y --root. No se
+# descarga nada automaticamente. Verificado el 2026-11-30 mediante metadatos y
+# peticiones HTTP Range, sin bajar los ZIP completos.
+
+datasets:
+  zenodo_squat:
+    source_id: zenodo-17558630
+    doi: 10.5281/zenodo.17558630
+    url: https://zenodo.org/records/17558630
+    license: CC-BY-4.0
+    publication_date: 2025-11-08
+    access: open
+    archive: Dataset.zip
+    archive_bytes: 824064094
+    images: 3806
+    image_format: JPEG
+    layout: class_folders
+    structure:
+      - train/Good/*.jpg
+      - "train/Bad back/*.jpg"
+      - "train/Bad heel/*.jpg"
+      - test/Good/*.jpg
+      - "test/Bad Back/*.jpg"
+      - "test/Bad Heel/*.jpg"
+    labels: [Good, Bad Back, Bad Heel]
+    train_counts:
+      Good: 1001
+      "Bad back": 984
+      "Bad heel": 852
+    test_counts:
+      Good: 310
+      "Bad Back": 338
+      "Bad Heel": 321
+    image_sizes:
+      train: 3456x3456
+      test: 1072x1080
+    participant_ids: false
+    source_split: true
+    command: >
+      python -m ml.datasets.build_dataset --dataset zenodo
+      --root "RUTA/Dataset" --output ml/artifacts/zenodo
+    notes: >
+      Vista lateral, tres clases de calidad. No publica IDs de participante, por
+      lo que no se puede garantizar separacion por persona. Mantener el split
+      oficial y documentar la limitacion. Las carpetas train/test difieren en
+      mayusculas ("Bad back" vs "Bad Back"); label_original conserva el texto y
+      label lo canonicaliza.
+
+  mendeley_multiview:
+    source_id: mendeley-kgbb3yn47p-v3
+    doi: 10.17632/kgbb3yn47p.3
+    url: https://data.mendeley.com/datasets/kgbb3yn47p/3
+    license: CC-BY-4.0
+    publication_date: 2026-08-10
+    access: open
+    subjects: 26
+    exercises: [Abs, Back, Bicep Curl, Push-up, Shoulder, Squat, Tricep]
+    form_labels: [Good, Bad]
+    views: [Front, Side, Diagonal]
+    video_format: MP4
+    archives:
+      - filename: Dataset Exercise Quality-wise.zip
+        bytes: 3113469788
+        sha256: 49ab2791bdbd2a830cad2f4956f6dadaa10b305c5ceece8918cc8adb6dd9b102
+      - filename: Dataset Exercise-wise.zip
+        bytes: 3113452092
+        sha256: 6d927246dbd2ed8a314b41201c94ebdcbd1b4abec0851d1ca39f82afda8a5eed
+      - filename: Dataset Subject-wise.zip
+        bytes: 3113825556
+        sha256: 6f6bfda33f094ba13e8509b1cd9a5c1e479062fd0e7749f6b6713db7d588ef84
+    preferred_archive: Dataset Subject-wise.zip
+    layout: subject_wise
+    structure:
+      - Dataset Subject-wise/subject_001/squat/good/front/*.mp4
+      - Dataset Subject-wise/subject_001/squat/good/side/*.mp4
+      - Dataset Subject-wise/subject_001/squat/good/diagonal/*.mp4
+      - Dataset Subject-wise/subject_001/squat/bad/front/*.mp4
+    participant_ids: true
+    source_split: false
+    command: >
+      python -m ml.datasets.build_dataset --dataset mendeley
+      --root "RUTA/Dataset Subject-wise" --exercise squat
+      --stride 15 --max-frames-per-video 40 --output ml/artifacts/mendeley
+    notes: >
+      Es el dataset recomendado para una evaluacion honesta: 26 sujetos y
+      participant_id derivado de subject_NNN. Se debe usar la organizacion
+      Subject-wise y separar por participante. Los tres ZIP pesan ~3.11 GB cada
+      uno; no descargarlos sin autorizacion.
+
+recommendation:
+  primary: mendeley_multiview
+  reason: >
+    Permite separacion por participante y etiquetas good/bad por video. Zenodo
+    solo tiene imagenes de vista lateral y no identifica participantes; sirve
+    como comparacion rapida, no como validacion de generalizacion.
+  caveat: >
+    Mendeley etiqueta calidad global good/bad, no el tipo especifico de error
+    (espalda/talon). No se deben mapear sus etiquetas a las clases de Zenodo ni
+    inventar subclases.

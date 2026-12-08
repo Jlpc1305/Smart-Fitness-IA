@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-container": "#00ba71", "on-primary-fixed": "#002113", "secondary": "#4cd7f6", "surface-variant": "#2c344d", "on-secondary-fixed": "#001f26", "inverse-on-surface": "#282f49", "on-surface": "#dbe1ff", "primary-fixed": "#6ffbbe", "surface-container-high": "#212942", "on-primary-fixed-variant": "#005236", "tertiary-fixed-dim": "#00e38b", "surface": "#0a122a", "inverse-surface": "#dbe1ff", "on-background": "#dbe1ff", "background": "#0a122a", "surface-container": "#171e37", "surface-dim": "#0a122a", "on-tertiary": "#00391f", "surface-bright": "#313852", "on-surface-variant": "#bbcabf", "on-primary-container": "#00422b", "secondary-fixed": "#acedff", "tertiary-fixed": "#56ffa8", "tertiary": "#00e38b", "primary-container": "#10b981", "on-secondary-fixed-variant": "#004e5c", "secondary-container": "#03b5d3", "error-container": "#93000a", "on-error": "#690005", "surface-tint": "#4edea3", "secondary-fixed-dim": "#4cd7f6", "on-secondary": "#003640", "surface-container-highest": "#2c344d", "on-secondary-container": "#00424e", "surface-container-lowest": "#050d25", "surface-container-low": "#131a33", "on-tertiary-container": "#004225", "on-tertiary-fixed": "#002110", "on-error-container": "#ffdad6", "outline": "#86948a", "on-tertiary-fixed-variant": "#00522f", "on-primary": "#003824", "primary-fixed-dim": "#4edea3", "outline-variant": "#3c4a42", "inverse-primary": "#006c49", "error": "#ffb4ab", "primary": "#4edea3" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-2xs": "0.25rem", "space-lg": "1.5rem", "grid-gutter": "1.5rem", "sidebar-width": "17.5rem", "grid-margin": "2rem", "space-xs": "0.5rem", "space-2xl": "3rem", "space-3xl": "4rem", "space-md": "1rem", "space-sm": "0.75rem", "telemetry-panel-width": "24rem", "space-xl": "2rem" }, "fontFamily": { "body-md": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "metric-val-md": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "metric-val-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"] }, "fontSize": { "body-md": ["14px", { "lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-xl": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }], "metric-val-md": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "metric-val-lg": ["36px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "26px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.005em", "fontWeight": "400" }], "display-hero": ["56px", { "lineHeight": "64px", "letterSpacing": "-0.03em", "fontWeight": "800" }] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><aside class="fixed left-0 top-0 h-full w-[17.5rem] bg-surface-container-low z-50 flex flex-col justify-between py-space-lg px-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm px-space-xs"><img alt="Brand logo. - Primary color: #10b981
+- Font: plusJakartaSans
+- Mode: dark
+- Roundness: rounded-sm
+" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1UdQ4Xyq1dNPDqZhcTDzpchXIV-eKhUyGqtdcjG9O0vDXsX-mpMxTesLHaGgjR6tHH2loIB8egtCWjWH4CEJ9wsq4AR3qM6eQO-JxrE_l5Y87gd8BcF__b5S0TSenmeUf7zJnHy-iiaPuYKR9g8x7T0HI6WY1PJReYvEv3myxdKde4v_OS59LMiaj2oc1MFeef4_w349DmAwobEyDij3LgKtizqgzsmG4NQnlks1DJ_QVMggM5uW5q1eazy"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface">Smart Fitness AI</span><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Plataforma Élite</span></div></div><nav class="flex flex-col gap-space-2xs" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm font-semibold rounded-xl shadow-[0_0_20px_-4px_rgba(16,185,129,0.35)]"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="inicio" href="#"><span class="material-symbols-outlined text-xl">grid_view</span><span class="font-label-md text-label-md">Inicio</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-all bg-primary-container text-on-primary-container font-headline-sm font-semibold rounded-xl shadow-[0_0_20px_-4px_rgba(16,185,129,0.35)]" data-path="mi-plan" href="#"><span class="material-symbols-outlined text-xl">calendar_month</span><span class="font-label-md text-label-md">Mi Plan</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ia-coach" href="#"><span class="material-symbols-outlined text-xl">smart_toy</span><span class="font-label-md text-label-md">IA Coach</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analisis-ia" href="#"><span class="material-symbols-outlined text-xl">insights</span><span class="font-label-md text-label-md">Análisis IA</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="progreso" href="#"><span class="material-symbols-outlined text-xl">trending_up</span><span class="font-label-md text-label-md">Progreso</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="perfil" href="#"><span class="material-symbols-outlined text-xl">person</span><span class="font-label-md text-label-md">Perfil</span></a></nav></div><div class="flex flex-col gap-space-xs p-space-sm rounded-xl bg-surface-container/60 backdrop-blur-xl"><div class="flex items-center justify-between text-on-surface-variant"><span class="font-label-sm text-label-sm tracking-wider uppercase">Estado de Carga</span><span class="font-label-sm text-label-sm text-primary font-bold">Óptimo</span></div><div class="w-full h-1.5 rounded-full bg-surface-variant overflow-hidden"><div class="h-full w-4/5 bg-primary-container rounded-full"></div></div><span class="font-body-sm text-body-sm text-on-surface-variant">Recuperación neuromuscular al 88%</span></div></aside><div class="pl-[17.5rem]"><header class="fixed top-0 left-[17.5rem] right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 flex items-center justify-between px-space-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center gap-space-md w-full max-w-md"><div class="relative w-full flex items-center"><span class="material-symbols-outlined absolute left-3 text-outline text-lg pointer-events-none">search</span><input class="w-full pl-9 pr-4 py-1.5 rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Buscar métricas, ejercicios o rutinas..." type="text"/></div></div><div class="flex items-center gap-space-lg"><button class="relative p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-secondary"></span></button><div class="flex items-center gap-space-sm pl-space-xs"><div class="flex flex-col text-right"><span class="font-label-md text-label-md font-bold text-on-surface leading-tight">María González</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-tight">Hipertrofia y Fuerza • Semana 3</span></div><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-primary/40" src="https://lh3.googleusercontent.com/aida/AEtjO1XjQd9_4p3VxiXMZEzQusJXhGzu8nvPTYGw5YpEV3LzSmOOyDqe9Y_rDfFtKeQI8KsXoIGaOXYdZz9o3oXKN8at56N1phrPIxdoUrU3Kr7RD7K7kOIN4b1x9bGJtNRzAyl3hJFPeUz1JIoBzpURlwVZQEe3oyrjotu4d765ntqHZNOeSQnatDg2mevy5Q3wBgnMxL6yjxvfDYORPKIqtLFgSmQyzNe-uxEzfaIAc8xDLAxavBrV2zMjtpyf"/></div></div></header><main class="relative pt-16 bg-surface w-full px-space-xl min-h-screen"><div class="flex flex-col w-full py-space-md gap-space-lg">
+<!-- Cabecera de la Sesión Activa (RF-02 Telemetría en Vivo) -->
+<section class="relative rounded-xl bg-surface-container-low p-space-lg shadow-xl overflow-hidden">
+<div class="absolute -right-16 -top-16 w-72 h-72 rounded-full bg-primary/5 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-12 -bottom-12 w-64 h-64 rounded-full bg-secondary/5 blur-3xl pointer-events-none"></div>
+<div class="relative flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Identidad y Temporizador -->
+<div class="flex flex-col gap-space-2xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            En curso
+          </span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider uppercase">ENTRENAMIENTO #2409 • RF-02</span>
+<span class="text-outline-variant">•</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Jueves 17 de Octubre, 2024</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Sesión Torso &amp; Empuje — Semana 3</h1>
+</div>
+<!-- Métricas Rápidas & Controles Globales -->
+<div class="flex items-center gap-space-md flex-wrap lg:flex-nowrap">
+<div class="flex items-center gap-space-md px-space-md py-space-xs rounded-xl bg-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Tiempo de Sesión</span>
+<span class="font-metric-val-md text-metric-val-md text-primary font-mono tracking-tight" id="session-stopwatch">32:15</span>
+</div>
+<div class="w-px h-8 bg-surface-variant"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Volumen Real</span>
+<span class="font-metric-val-md text-metric-val-md text-on-surface font-mono">800 <span class="text-body-sm text-outline font-normal">kg</span></span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-bright transition-all flex items-center gap-2 shadow-sm font-label-md text-label-md" id="btn-pause" onclick="togglePauseSession()">
+<span class="material-symbols-outlined text-lg">pause</span>
+<span>Pausar</span>
+</button>
+<button class="px-space-md py-2.5 rounded-xl bg-error-container text-on-error hover:opacity-90 transition-all flex items-center gap-2 shadow-sm font-label-md text-label-md" onclick="confirmFinishWorkout()">
+<span class="material-symbols-outlined text-lg">stop_circle</span>
+<span>Finalizar entrenamiento</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Barra de progreso global del entrenamiento -->
+<div class="mt-space-md pt-space-md flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wide flex items-center gap-1.5 text-on-surface">
+<span class="material-symbols-outlined text-sm text-primary">fitness_center</span>
+          Ejercicio 1 de 4: <strong class="text-primary font-semibold">Press de Banca con Barra</strong>
+</span>
+<span class="font-label-sm text-label-sm text-secondary font-mono">25% completado (2 de 8 series totales)</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary rounded-full w-1/4 transition-all duration-500"></div>
+</div>
+</div>
+</section>
+<!-- Modal de confirmación para Prevención de Errores al Finalizar (RF-02) -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden items-center justify-center p-space-md" id="modal-confirm-finish">
+<div class="bg-surface-container p-space-xl rounded-xl max-w-md w-full shadow-2xl flex flex-col gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-error-container flex items-center justify-center text-on-error">
+<span class="material-symbols-outlined text-2xl">warning</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">¿Finalizar sesión ahora?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Aún tienes 3 ejercicios y 2 series pendientes en la rutina actual. Los datos registrados hasta el momento se sincronizarán directamente en la tabla <span class="font-mono text-secondary">DETALLE_ENTRENAMIENTO</span>.</p>
+</div>
+<div class="flex items-center justify-end gap-space-xs pt-space-xs">
+<button class="px-space-md py-2 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-bright font-label-md text-label-md" onclick="closeFinishModal()">Continuar entrenando</button>
+<button class="px-space-md py-2 rounded-xl bg-error-container text-on-error hover:opacity-95 font-label-md text-label-md shadow-md" onclick="submitFinalize()">Confirmar y Guardar</button>
+</div>
+</div>
+</div>
+<!-- Layout Principal de 2 Columnas -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- COLUMNA IZQUIERDA: Ejercicio Activo y Telemetría DETALLE_ENTRENAMIENTO (Cols 1-8) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Ficha de Ejercicio en Ejecución -->
+<div class="rounded-xl bg-surface-container-low p-space-lg shadow-md flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-xl bg-surface-container flex items-center justify-center text-primary shadow-inner">
+<span class="material-symbols-outlined text-3xl">exercise</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm uppercase tracking-wider">Compuesto Principal</span>
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-label-sm text-label-sm font-mono">SERIE 3 / 4</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Press de Banca con Barra</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Músculos reclutados: Pectoral Mayor (esternal/clavicular), Deltoides anterior, Tríceps braquial</span>
+</div>
+</div>
+<!-- Botón de Análisis Visual MediaPipe / OpenCV -->
+<a class="self-start sm:self-auto inline-flex items-center gap-2 px-space-md py-2.5 rounded-xl bg-gradient-to-r from-secondary-container/20 to-primary-container/20 text-on-surface hover:text-primary transition-all shadow-sm" data-path="ia-coach" href="#">
+<span class="material-symbols-outlined text-secondary animate-pulse text-lg">videocam</span>
+<div class="flex flex-col text-left">
+<span class="font-label-md text-label-md font-semibold leading-tight">Ver técnica con cámara</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">MediaPipe Pose Estimator</span>
+</div>
+</a>
+</div>
+<!-- Mini Panel de Contexto Visual del Ejercicio -->
+<div class="relative w-full h-36 rounded-xl overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover opacity-40" data-alt="Athlete performing bench press in a modern high-tech gym with teal ambient lights and biometric tracking overlay aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIO2FurNZGCeBcNqfA7C3j6GA2_BjWar8Q54gOLcbc5_ukjis3CLuW1XV5ZaHm426VpOB-Lfr5nr0JxYPUB_bKeorZ4Uq-klqLc_CVvBWocjMimAar84FJUKRCWwzNizHmaICvFpdU1XnMWPoCHSMPB4dVBzLB5c1EySiFKPXgHYz_0frbRKRBE-VWigk_eoRdkWKzBy1-45yXq8CDoms_3n2esh_ZuI-QlwPbvQ7Y8n4LAICusKRpUg"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-low via-surface-container-low/70 to-transparent p-space-md flex flex-col justify-center max-w-md">
+<div class="flex items-center gap-1.5 text-secondary font-label-sm text-label-sm uppercase">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+              Indicación del Coach IA
+            </div>
+<p class="font-body-sm text-body-sm text-on-surface mt-1">
+              "Mantén retracción escapular firme. En la Serie 2 la velocidad concéntrica bajó un 12%; concéntrate en empuje explosivo sin despegar glúteos."
+            </p>
+</div>
+</div>
+<!-- Plan Objetivado vs Comparativa -->
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-space-xs p-space-sm rounded-xl bg-surface-container">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Series Plan</span>
+<span class="font-metric-val-md text-metric-val-md text-on-surface font-mono">4</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Reps Obj.</span>
+<span class="font-metric-val-md text-metric-val-md text-on-surface font-mono">8</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Carga Obj.</span>
+<span class="font-metric-val-md text-metric-val-md text-primary font-mono">50.0 <span class="text-label-sm font-normal text-on-surface-variant">kg</span></span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">RIR Obj.</span>
+<span class="font-metric-val-md text-metric-val-md text-secondary font-mono">2 <span class="text-label-sm font-normal text-on-surface-variant">(RPE 8)</span></span>
+</div>
+<div class="flex flex-col col-span-2 sm:col-span-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Descanso Plan</span>
+<span class="font-metric-val-md text-metric-val-md text-on-surface font-mono">90 <span class="text-label-sm font-normal text-on-surface-variant">seg</span></span>
+</div>
+</div>
+<!-- Tabla Interactiva DETALLE_ENTRENAMIENTO -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Registro de Series Reales</span>
+<span class="px-2 py-0.5 rounded bg-surface-variant text-on-surface-variant font-label-sm text-label-sm">PostgreSQL Sync</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Campos editables en tiempo real</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- SERIE 1 (COMPLETADA) -->
+<div class="grid grid-cols-12 items-center gap-2 p-space-sm rounded-xl bg-surface-container/60">
+<div class="col-span-1 flex items-center justify-center">
+<span class="w-6 h-6 rounded-full bg-primary/20 text-primary font-label-sm text-label-sm font-mono flex items-center justify-center">1</span>
+</div>
+<div class="col-span-3 sm:col-span-2 flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase">Objetivo</span>
+<span class="font-body-sm text-body-sm text-on-surface font-mono">8 reps @ 50kg</span>
+</div>
+<div class="col-span-3 sm:col-span-2 flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-outline">Reps:</span>
+<span class="font-label-md text-label-md font-mono text-on-surface bg-surface-container-high px-2 py-1 rounded">8</span>
+</div>
+<div class="col-span-3 sm:col-span-2 flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-outline">Kg:</span>
+<span class="font-label-md text-label-md font-mono text-on-surface bg-surface-container-high px-2 py-1 rounded">50</span>
+</div>
+<div class="hidden sm:flex sm:col-span-2 items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-outline">RPE:</span>
+<span class="font-label-md text-label-md font-mono text-on-surface bg-surface-container-high px-2 py-1 rounded">7.5</span>
+</div>
+<div class="col-span-2 sm:col-span-1 hidden md:flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-outline">Pausa</span>
+<span class="font-body-sm text-body-sm font-mono text-on-surface-variant">90s</span>
+</div>
+<div class="col-span-2 sm:col-span-2 flex items-center justify-end gap-1 text-primary">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span class="font-label-sm text-label-sm hidden sm:inline">Completada</span>
+</div>
+</div>
+<!-- SERIE 2 (COMPLETADA) -->
+<div class="grid grid-cols-12 items-center gap-2 p-space-sm rounded-xl bg-surface-container/60">
+<div class="col-span-1 flex items-center justify-center">
+<span class="w-6 h-6 rounded-full bg-primary/20 text-primary font-label-sm text-label-sm font-mono flex items-center justify-center">2</span>
+</div>
+<div class="col-span-3 sm:col-span-2 flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase">Objetivo</span>
+<span class="font-body-sm text-body-sm text-on-surface font-mono">8 reps @ 50kg</span>
+</div>
+<div class="col-span-3 sm:col-span-2 flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-outline">Reps:</span>
+<span class="font-label-md text-label-md font-mono text-on-surface bg-surface-container-high px-2 py-1 rounded">8</span>
+</div>
+<div class="col-span-3 sm:col-span-2 flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-outline">Kg:</span>
+<span class="font-label-md text-label-md font-mono text-on-surface bg-surface-container-high px-2 py-1 rounded">50</span>
+</div>
+<div class="hidden sm:flex sm:col-span-2 items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-outline">RPE:</span>
+<span class="font-label-md text-label-md font-mono text-on-surface bg-surface-container-high px-2 py-1 rounded">8.0</span>
+</div>
+<div class="col-span-2 sm:col-span-1 hidden md:flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-outline">Pausa</span>
+<span class="font-body-sm text-body-sm font-mono text-on-surface-variant">95s</span>
+</div>
+<div class="col-span-2 sm:col-span-2 flex items-center justify-end gap-1 text-primary">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+<span class="font-label-sm text-label-sm hidden sm:inline">Completada</span>
+</div>
+</div>
+<!-- SERIE 3 (ACTIVA AHORA - FOCO INTERACTIVO) -->
+<div class="relative p-space-md rounded-xl bg-surface-container-high shadow-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-mono font-bold flex items-center justify-center">3</span>
+<span class="font-label-md text-label-md text-on-surface font-bold uppercase tracking-wider">Serie Activa en Curso</span>
+</div>
+<!-- Temporizador de descanso activo integrado -->
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-sm animate-spin">timelapse</span>
+<span class="font-label-sm text-label-sm uppercase">Descanso restante:</span>
+<span class="font-mono font-bold text-secondary text-label-md" id="rest-counter">01:14</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-4 gap-space-sm pt-space-xs">
+<!-- Reps Input -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Repeticiones reales</label>
+<div class="flex items-center bg-surface-container-low rounded-xl px-2 py-1">
+<button class="w-7 h-7 rounded bg-surface-variant text-on-surface hover:bg-surface-bright flex items-center justify-center font-bold text-lg" onclick="adjustValue('input-reps', -1)" type="button">-</button>
+<input class="w-full bg-transparent text-center font-mono font-bold text-on-surface text-metric-val-md focus:outline-none" id="input-reps" type="number" value="8"/>
+<button class="w-7 h-7 rounded bg-surface-variant text-on-surface hover:bg-surface-bright flex items-center justify-center font-bold text-lg" onclick="adjustValue('input-reps', 1)" type="button">+</button>
+</div>
+</div>
+<!-- Carga Input -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Carga real (kg)</label>
+<div class="flex items-center bg-surface-container-low rounded-xl px-2 py-1">
+<button class="w-7 h-7 rounded bg-surface-variant text-on-surface hover:bg-surface-bright flex items-center justify-center font-bold text-lg" onclick="adjustValue('input-weight', -2.5)" type="button">-</button>
+<input class="w-full bg-transparent text-center font-mono font-bold text-on-surface text-metric-val-md focus:outline-none" id="input-weight" step="0.5" type="number" value="50.0"/>
+<button class="w-7 h-7 rounded bg-surface-variant text-on-surface hover:bg-surface-bright flex items-center justify-center font-bold text-lg" onclick="adjustValue('input-weight', 2.5)" type="button">+</button>
+</div>
+</div>
+<!-- RPE Selector -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Esfuerzo Percibido (RPE)</label>
+<select class="w-full h-11 bg-surface-container-low text-on-surface font-mono font-semibold rounded-xl px-3 focus:outline-none focus:ring-1 focus:ring-primary" id="select-rpe">
+<option value="6.5">RPE 6.5 (4 reps en reserva)</option>
+<option value="7.0">RPE 7.0 (3 reps en reserva)</option>
+<option value="7.5">RPE 7.5 (2-3 reps reserva)</option>
+<option value="8.0">RPE 8.0 (2 reps en reserva)</option>
+<option selected="" value="8.5">RPE 8.5 (1-2 reps reserva)</option>
+<option value="9.0">RPE 9.0 (1 rep en reserva)</option>
+<option value="9.5">RPE 9.5 (Casi fallo técnico)</option>
+<option value="10.0">RPE 10.0 (Fallo muscular)</option>
+</select>
+</div>
+<!-- Botón Directo de Registro Serie -->
+<div class="flex flex-col justify-end">
+<button class="w-full h-11 rounded-xl bg-primary-container text-on-primary-container font-headline-sm font-semibold flex items-center justify-center gap-2 hover:opacity-90 shadow-md transition-all" id="btn-save-set" onclick="saveActiveSet()">
+<span class="material-symbols-outlined text-lg">check</span>
+<span>Guardar serie</span>
+</button>
+</div>
+</div>
+<!-- Retroalimentación dinámica del motor de inferencia -->
+<div class="flex items-center justify-between text-on-surface-variant text-body-sm pt-1">
+<span class="flex items-center gap-1 font-label-sm text-label-sm text-tertiary">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                  RPE 8.5 mantiene sobrecarga dentro del umbral hipertrófico óptimo (1-2 RIR).
+                </span>
+<button class="text-secondary hover:underline font-label-sm text-label-sm" onclick="restartRestTimer(90)" type="button">+30s descanso</button>
+</div>
+</div>
+<!-- SERIE 4 (PENDIENTE) -->
+<div class="grid grid-cols-12 items-center gap-2 p-space-sm rounded-xl bg-surface-container/30 opacity-60">
+<div class="col-span-1 flex items-center justify-center">
+<span class="w-6 h-6 rounded-full bg-surface-variant text-on-surface-variant font-label-sm text-label-sm font-mono flex items-center justify-center">4</span>
+</div>
+<div class="col-span-4 sm:col-span-3 flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase">Objetivo Pendiente</span>
+<span class="font-body-sm text-body-sm text-on-surface font-mono">8 reps @ 50kg</span>
+</div>
+<div class="col-span-5 sm:col-span-6">
+<span class="font-body-sm text-body-sm text-on-surface-variant italic">Se desbloqueará al registrar la Serie 3</span>
+</div>
+<div class="col-span-2 flex items-center justify-end text-outline">
+<span class="material-symbols-outlined text-lg">lock</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Botones de Acción de Flujo de Ejercicio -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs">
+<button class="w-full sm:w-auto px-space-md py-2.5 rounded-xl bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-variant transition-all font-label-md text-label-md flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined text-lg">swap_horiz</span>
+<span>Sustituir por ejercicio alternativo</span>
+</button>
+<button class="w-full sm:w-auto px-space-xl py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-bright transition-all font-headline-sm font-semibold flex items-center justify-center gap-2 shadow-sm" id="btn-next-exercise" onclick="advanceToNextExercise()">
+<span>Siguiente ejercicio: Press Militar</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Telemetría Biométrica en Tiempo Real (Inline Sparklines) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Frecuencia Cardíaca</span>
+<span class="flex items-center gap-1 text-primary font-mono text-label-sm font-bold">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+              SENSOR BT ACTIVO
+            </span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val-lg text-metric-val-lg text-on-surface font-mono">134</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">PPM • Zona 3 Aeróbica</span>
+</div>
+<!-- Sparkline SVG -->
+<div class="w-full h-12 pt-2">
+<svg class="w-full h-full text-primary" fill="none" viewbox="0 0 200 40">
+<path d="M0,25 Q20,10 40,28 T80,18 T120,32 T160,12 L200,22" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-2xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Fatiga Estimada Acumulada</span>
+<span class="text-secondary font-mono text-label-sm font-bold">RPE PROMEDIO: 7.75</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-metric-val-lg text-metric-val-lg text-secondary font-mono">28%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Capacidad restante óptima</span>
+</div>
+<!-- Sparkline SVG -->
+<div class="w-full h-12 pt-2">
+<svg class="w-full h-full text-secondary" fill="none" viewbox="0 0 200 40">
+<path d="M0,35 Q30,30 60,25 T120,20 T170,15 L200,12" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMNA DERECHA: Secuencia de Rutina & Gobernanza RF-02 (Cols 9-12) -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<!-- Secuencia de la Rutina -->
+<div class="p-space-lg rounded-xl bg-surface-container-low shadow-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Plan de la Sesión</h3>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-mono">4 Ejercicios</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<!-- Item 1 (En progreso) -->
+<div class="p-space-sm rounded-xl bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container font-mono font-bold flex items-center justify-center text-sm shadow-sm">
+                1
+              </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Press de Banca con Barra</span>
+<span class="font-body-sm text-body-sm text-primary font-mono">En progreso • 2/4 series</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">play_arrow</span>
+</div>
+<!-- Item 2 (Pendiente) -->
+<div class="p-space-sm rounded-xl bg-surface-container/50 hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-variant text-on-surface-variant font-mono font-bold flex items-center justify-center text-sm">
+                2
+              </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Press Militar Mancuernas</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">3 series @ 14 kg • Pendiente</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">hourglass_empty</span>
+</div>
+<!-- Item 3 (Pendiente) -->
+<div class="p-space-sm rounded-xl bg-surface-container/50 hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-variant text-on-surface-variant font-mono font-bold flex items-center justify-center text-sm">
+                3
+              </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Fondos en Paralelas</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">3 series @ Peso corporal • Pendiente</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">hourglass_empty</span>
+</div>
+<!-- Item 4 (Pendiente) -->
+<div class="p-space-sm rounded-xl bg-surface-container/50 hover:bg-surface-container transition-colors flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-variant text-on-surface-variant font-mono font-bold flex items-center justify-center text-sm">
+                4
+              </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Elevaciones Laterales</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-mono">3 series @ 7 kg • Pendiente</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">hourglass_empty</span>
+</div>
+</div>
+</div>
+<!-- Caja Informativa de Algoritmo RF-02 (Trazabilidad Sobrecarga Progresiva) -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-xl">insights</span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">Trazabilidad RF-02</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+          Al finalizar el entrenamiento, la IA evaluará las cargas y RPE reales para sugerir ajustes en tu próxima sesión.
+        </p>
+<div class="p-space-xs rounded bg-surface-container flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-sm text-primary">model_training</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">Algoritmo: Dynamic Progressive Overload v3.2</span>
+</div>
+</div>
+<!-- Estado de Sincronización Local / PWA & Offline Graceful Degradation -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_8px_rgba(78,222,163,0.6)]"></span>
+<span class="font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">Persistencia Activa</span>
+</div>
+<span class="font-mono text-label-sm text-primary font-bold">SQL SAFE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Conexión local PWA activa. Si la IA no está disponible temporalmente al finalizar, el entrenamiento se guardará en PostgreSQL sin pérdida de datos.
+        </p>
+<div class="flex items-center justify-between text-outline text-label-sm font-mono pt-1">
+<span>Buffer: 0 transacciones en cola</span>
+<span class="text-on-surface">Latencia: 14ms</span>
+</div>
+</div>
+<!-- Mini-Visual: Imagen de Recuperación / Coach -->
+<div class="relative h-44 rounded-xl overflow-hidden bg-surface-container-low shadow-md">
+<img class="w-full h-full object-cover opacity-60" data-alt="Close up of a smart fitness heart rate band and athlete holding a barbell collar in a dimly lit high tech strength performance lab." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR6mnA_Q1q0MS6eTHJqxxDE94bT4L0JnT4N8OizDIHWto9JWIq95dQ6Af7MqiK5hBhpfjxn7LwywBFAHujrkY3oCGBkyY8Ks-d9czWOl6MlMkry_qaF1f5D-bPEgYiheqHFwWzuXYe-m_IRcweKoGA_QBiqtt8yRMkJ2QQReDa-N_Deq9HbK_Vhzi-6csLpxpOmakUfI6wdwj8sK848w70STg0hXYGMYM-76ir3zjUPI31Tpq3OwbbZQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent to-transparent p-space-md flex flex-col justify-end">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Hidratación Recomendada</span>
+<span class="font-body-sm text-body-sm text-on-surface">Consume ~350 ml de agua con electrolitos antes de Serie 4.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Temporizador de Sesión
+  let sessionSeconds = 32 * 60 + 15;
+  let isPaused = false;
+  const stopwatchEl = document.getElementById('session-stopwatch');
+
+  setInterval(() => {
+    if (!isPaused && stopwatchEl) {
+      sessionSeconds++;
+      const mins = Math.floor(sessionSeconds / 60);
+      const secs = sessionSeconds % 60;
+      stopwatchEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+  }, 1000);
+
+  // Contador de Descanso
+  let restSeconds = 74;
+  const restCounterEl = document.getElementById('rest-counter');
+  setInterval(() => {
+    if (restSeconds > 0 && restCounterEl) {
+      restSeconds--;
+      const mins = Math.floor(restSeconds / 60);
+      const secs = restSeconds % 60;
+      restCounterEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+  }, 1000);
+
+  function restartRestTimer(seconds) {
+    restSeconds = seconds;
+    if (restCounterEl) {
+      const mins = Math.floor(restSeconds / 60);
+      const secs = restSeconds % 60;
+      restCounterEl.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+  }
+
+  function adjustValue(id, delta) {
+    const input = document.getElementById(id);
+    if (!input) return;
+    let val = parseFloat(input.value) || 0;
+    val = Math.max(0, val + delta);
+    input.value = delta % 1 === 0 ? Math.round(val) : val.toFixed(1);
+  }
+
+  function togglePauseSession() {
+    isPaused = !isPaused;
+    const btn = document.getElementById('btn-pause');
+    if (!btn) return;
+    if (isPaused) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-lg">play_arrow</span><span>Reanudar</span>';
+      btn.classList.add('bg-primary-container', 'text-on-primary-container');
+    } else {
+      btn.innerHTML = '<span class="material-symbols-outlined text-lg">pause</span><span>Pausar</span>';
+      btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+    }
+  }
+
+  function saveActiveSet() {
+    const reps = document.getElementById('input-reps')?.value;
+    const weight = document.getElementById('input-weight')?.value;
+    const rpe = document.getElementById('select-rpe')?.value;
+    const btn = document.getElementById('btn-save-set');
+    
+    if (btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-lg animate-spin">refresh</span><span>Guardando...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-lg">check_circle</span><span>Serie 3 Guardada</span>';
+        btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+        restartRestTimer(90);
+      }, 500);
+    }
+  }
+
+  function confirmFinishWorkout() {
+    const modal = document.getElementById('modal-confirm-finish');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeFinishModal() {
+    const modal = document.getElementById('modal-confirm-finish');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function submitFinalize() {
+    closeFinishModal();
+    window.location.hash = '#analisis-ia';
+  }
+
+  function advanceToNextExercise() {
+    const btn = document.getElementById('btn-next-exercise');
+    if (btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-lg animate-spin">hourglass_top</span><span>Cargando Press Militar...</span>';
+      setTimeout(() => {
+        alert('Cargando datos de DETALLE_ENTRENAMIENTO para Press Militar con Mancuernas.');
+      }, 400);
+    }
+  }
+</script></main></div></body></html>

@@ -35,9 +35,36 @@ def _int_env(name: str, default: int) -> int:
 
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+GEMINI_MODEL = (
+    os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+    or "gemini-3.5-flash-lite"
+)
+GEMINI_FALLBACK_MODELS = tuple(
+    dict.fromkeys(
+        model.strip()
+        for model in os.getenv(
+            "GEMINI_FALLBACK_MODELS",
+            "gemini-3-flash-preview,gemini-3.5-flash,gemini-3.1-flash-lite",
+        ).split(",")
+        if model.strip()
+    )
+)
+GEMINI_MODEL_COOLDOWN_SECONDS = _int_env("GEMINI_MODEL_COOLDOWN_SECONDS", 300)
+try:
+    GEMINI_REQUEST_TIMEOUT_SECONDS = max(
+        5.0, float(os.getenv("GEMINI_REQUEST_TIMEOUT_SECONDS", "20"))
+    )
+except ValueError:
+    GEMINI_REQUEST_TIMEOUT_SECONDS = 20.0
+GEMINI_MODELS = tuple(
+    dict.fromkeys(model for model in (GEMINI_MODEL, *GEMINI_FALLBACK_MODELS) if model)
+)
 FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173").strip() or "http://localhost:5173"
 AI_RATE_LIMIT_PER_MINUTE = _int_env("AI_RATE_LIMIT_PER_MINUTE", 30)
+
+# Modelos que fallaron recientemente. Se evitan temporalmente para no repetir
+# esperas largas cuando el proveedor está saturado o el modelo no responde.
+_MODEL_COOLDOWN: Dict[str, float] = {}
 
 ALLOWED_ORIGINS = list(
     dict.fromkeys([FRONTEND_ORIGIN, "http://localhost:5173", "http://127.0.0.1:5173"])
@@ -180,12 +207,27 @@ def _validate_progress_payload(data: Any) -> Dict[str, Any]:
     return data
 
 
+def _models_to_try() -> List[str]:
+    """Prioriza el modelo principal y pospone los que fallaron hace poco."""
+    now = time.monotonic()
+    available = [model for model in GEMINI_MODELS if _MODEL_COOLDOWN.get(model, 0) <= now]
+    cooling = [model for model in GEMINI_MODELS if _MODEL_COOLDOWN.get(model, 0) > now]
+    return available + cooling
+
+
+def _is_retryable_ai_error(exc: Exception) -> bool:
+    """Solo se prueba otro modelo ante errores de red, saturación o modelo inválido."""
+    if isinstance(exc, httpx.TransportError):
+        return True
+    if isinstance(exc, httpx.HTTPStatusError):
+        return exc.response.status_code in {404, 408, 429, 500, 502, 503, 504}
+    return False
+
+
 async def gemini_call(user_prompt: str, json_mode: bool = False) -> str:
     if not GEMINI_API_KEY:
         raise RuntimeError("GEMINI_API_KEY no configurada")
 
-    model = quote(GEMINI_MODEL, safe="")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     headers = {"x-goog-api-key": GEMINI_API_KEY, "Content-Type": "application/json"}
     body = {
         "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
@@ -198,16 +240,39 @@ async def gemini_call(user_prompt: str, json_mode: bool = False) -> str:
     if json_mode:
         body["generationConfig"]["responseMimeType"] = "application/json"
 
-    async with httpx.AsyncClient(timeout=25.0) as client:
-        response = await client.post(url, headers=headers, json=body)
-        response.raise_for_status()
-        data = response.json()
+    last_error: Exception | None = None
+    async with httpx.AsyncClient(timeout=GEMINI_REQUEST_TIMEOUT_SECONDS) as client:
+        for model in _models_to_try():
+            url = (
+                "https://generativelanguage.googleapis.com/v1beta/models/"
+                f"{quote(model, safe='')}:generateContent"
+            )
+            try:
+                response = await client.post(url, headers=headers, json=body)
+                response.raise_for_status()
+                data = response.json()
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                _MODEL_COOLDOWN.pop(model, None)
+                if model != GEMINI_MODEL:
+                    logger.info("Gemini respondió con el modelo de respaldo %s", model)
+                return text
+            except (KeyError, IndexError, TypeError) as exc:
+                # No se devuelve la respuesta completa al cliente: puede contener detalles internos.
+                raise RuntimeError("Respuesta inesperada de Gemini") from exc
+            except Exception as exc:
+                last_error = exc
+                if not _is_retryable_ai_error(exc):
+                    raise
+                _MODEL_COOLDOWN[model] = time.monotonic() + GEMINI_MODEL_COOLDOWN_SECONDS
+                logger.warning(
+                    "Gemini falló con el modelo %s (%s); probando el siguiente modelo",
+                    model,
+                    type(exc).__name__,
+                )
 
-    try:
-        return data["candidates"][0]["content"]["parts"][0]["text"]
-    except (KeyError, IndexError, TypeError) as exc:
-        # No se devuelve la respuesta completa al cliente: puede contener detalles internos.
-        raise RuntimeError("Respuesta inesperada de Gemini") from exc
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("No hay modelos de Gemini configurados")
 
 
 @app.get("/api/health")
@@ -216,6 +281,7 @@ def health():
         "ok": True,
         "ai_configured": bool(GEMINI_API_KEY),
         "model": GEMINI_MODEL,
+        "fallback_models": list(GEMINI_FALLBACK_MODELS),
         "mode": "gemini" if GEMINI_API_KEY else "demo",
         "rate_limit_per_minute": AI_RATE_LIMIT_PER_MINUTE,
         "database": check_database(),
@@ -242,14 +308,27 @@ async def coach(req: CoachRequest, _: None = Depends(_rate_limit)):
             raise ValueError("Respuesta vacía de Gemini")
         return {"answer": answer.strip(), "source": "gemini"}
     except Exception as exc:
-        logger.warning("Coach en modo respaldo: %s", exc)
+        logger.warning("Coach: falló Gemini (%s)", type(exc).__name__)
+        if isinstance(exc, httpx.TimeoutException):
+            detail = "Gemini tardó demasiado en responder. Intenta otra vez en un momento."
+        elif isinstance(exc, httpx.HTTPStatusError):
+            status = exc.response.status_code
+            detail = (
+                "Gemini rechazó la clave configurada. Revísala en backend/.env."
+                if status in {401, 403}
+                else "Gemini está limitando o no pudo procesar la solicitud. Intenta más tarde."
+            )
+        elif "no configurada" in str(exc).lower():
+            detail = "Gemini no tiene clave configurada. Agrega GEMINI_API_KEY en backend/.env."
+        else:
+            detail = "El proveedor de IA no pudo responder. Revisa su configuración y vuelve a intentarlo."
         return {
             "answer": (
                 "El servicio de IA no está disponible temporalmente. "
                 "Tu rutina y registros permanecen sin cambios."
             ),
             "source": "fallback",
-            "detail": "Servicio de IA no disponible. Se muestra una respuesta de respaldo.",
+            "detail": detail,
         }
 
 

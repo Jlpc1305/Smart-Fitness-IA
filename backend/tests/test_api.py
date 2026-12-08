@@ -1,5 +1,8 @@
+import asyncio
 import json
+import time
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -166,3 +169,76 @@ def test_ai_rate_limit_returns_429(client, monkeypatch):
     assert first.status_code == 200
     assert second.status_code == 200
     assert third.status_code == 429
+
+
+class _FakeResponse:
+    def __init__(self, status_code, payload=None):
+        self.status_code = status_code
+        self._payload = payload or {}
+        self.request = httpx.Request("POST", "https://example.test")
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise httpx.HTTPStatusError(
+                "error de prueba", request=self.request, response=self
+            )
+
+    def json(self):
+        return self._payload
+
+
+class _FakeAsyncClient:
+    responses = []
+    calls = []
+
+    def __init__(self, *args, **kwargs):
+        self.calls = []
+        _FakeAsyncClient.calls.append(self.calls)
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *args):
+        return False
+
+    async def post(self, url, headers=None, json=None):
+        self.calls.append(url)
+        return _FakeAsyncClient.responses.pop(0)
+
+
+def _use_models(monkeypatch, fallbacks=("respaldo",)):
+    monkeypatch.setattr(main, "GEMINI_API_KEY", "clave-de-prueba")
+    monkeypatch.setattr(main, "GEMINI_MODEL", "principal")
+    monkeypatch.setattr(main, "GEMINI_FALLBACK_MODELS", tuple(fallbacks))
+    monkeypatch.setattr(main, "GEMINI_MODELS", ("principal", *fallbacks))
+    main._MODEL_COOLDOWN.clear()
+
+
+def test_gemini_uses_fallback_when_primary_model_is_saturated(monkeypatch):
+    _use_models(monkeypatch)
+    _FakeAsyncClient.responses = [
+        _FakeResponse(503),
+        _FakeResponse(
+            200, {"candidates": [{"content": {"parts": [{"text": "respuesta ok"}]}}]}
+        ),
+    ]
+    monkeypatch.setattr(main.httpx, "AsyncClient", _FakeAsyncClient)
+
+    text = asyncio.run(main.gemini_call("hola"))
+
+    assert text == "respuesta ok"
+    calls = _FakeAsyncClient.calls[-1]
+    assert "principal" in calls[0]
+    assert "respaldo" in calls[1]
+    assert main._MODEL_COOLDOWN["principal"] > time.monotonic()
+
+
+def test_gemini_does_not_retry_on_invalid_request(monkeypatch):
+    _use_models(monkeypatch)
+    _FakeAsyncClient.responses = [_FakeResponse(400)]
+    monkeypatch.setattr(main.httpx, "AsyncClient", _FakeAsyncClient)
+
+    with pytest.raises(httpx.HTTPStatusError):
+        asyncio.run(main.gemini_call("hola"))
+
+    assert len(_FakeAsyncClient.calls[-1]) == 1

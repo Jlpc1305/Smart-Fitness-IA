@@ -366,21 +366,32 @@ suele indicar desbalance o fuga.
 
 ## 9. Compatibilidad con Smart Fitness IA
 
-Lo que ya es compatible:
+Estado comprobado del proyecto:
 
-- **Mismo vector de 99 valores** y mismo orden.
+- El navegador carga `frontend/public/models/squat-random-forest.json`: Random
+  Forest de 300 arboles, dos clases (`bad`/`good`) y contrato
+  `pose-vector-3a.1`. Este archivo corresponde al experimento
+  `synthetic_aug_v1`.
+- MediaPipe Pose Landmarker estima puntos corporales; no se entrena como parte
+  de este proyecto.
+- El MLP de PyTorch sigue siendo experimental: no hay checkpoint reproducible
+  ni esta integrado en React.
+- El modelo web activo se entreno con 101 poses reales de entrenamiento y
+  5,050 variantes sintéticas controladas. La reserva fotográfica de 21 muestras
+  obtuvo 21/21; en la evaluación exploratoria de videos obtuvo 18/27, igual que
+  el modelo web anterior.
+- El Random Forest anterior de tres clases se conserva en
+  `ml/artifacts/synthetic_aug_v1/previous_web_model_3class.json`.
+- El analisis de video elige una pose cercana al punto inferior de cada
+  repeticion. No mide toda la trayectoria como una secuencia temporal.
+
+Compatibilidad del vector:
+
+- **99 valores** en el orden compartido por frontend y Python.
 - **Misma normalizacion** `pose-vector-3a.1`, sin scaler adicional.
-- `classes.json` + `class_mapping.json` fijan el orden de salida.
+- El modelo web serializa `classes` y arboles para inferencia local en React.
 - `poseDataset.js` puede reprocesarse con
   `build_sample_from_frontend_frame()`; la prueba de paridad lo verifica.
-
-Lo que **todavia no** esta hecho:
-
-- La app React no ejecuta PyTorch. Para integrar el modelo hay que exportar a
-  ONNX (`--export-onnx`) o servir la inferencia desde FastAPI en una fase
-  posterior.
-- No se ha modificado el backend ni el frontend para cargar el modelo.
-- No se ha validado el modelo con la camara del usuario ni en produccion.
 
 Checklist para una futura integracion:
 
@@ -421,17 +432,22 @@ node ml/tools/generate_js_contract_fixture.mjs
 
 ## 11. Limitaciones pendientes
 
-1. **No hay modelo entrenado ni metricas reales todavia.**
-2. No se han descargado los ZIP grandes; hace falta autorizacion explicita.
-3. `mediapipe` puede no tener wheel para Python 3.14; usar 3.11/3.12.
-4. Zenodo no tiene IDs de participante: su evaluacion no mide generalizacion.
-5. Mendeley etiqueta `good/bad` global, no el tipo de error.
-6. La separacion por muestra (sin `group_id`) puede filtrar frames de la misma
-   persona; queda registrada en `splits.json` y en el manifiesto.
-7. La normalizacion reduce traslacion y tamano, pero no corrige perspectiva,
+1. El MLP de PyTorch no tiene un checkpoint reproducible ni metricas de
+   entrenamiento verificadas; no confundirlo con el Random Forest web.
+2. El modelo sintético binario ya está integrado por decisión del proyecto, pero
+   no mejoro la evaluacion disponible por video. Sus variantes no representan
+   personas nuevas.
+3. La prueba de fotos es pequena y la fuente no aporta identificadores de
+   participante; no demuestra generalizacion a personas nuevas.
+4. La reserva de videos contiene 27 repeticiones de dos participantes y ya se
+   habia usado en comparaciones anteriores; el resultado es exploratorio.
+5. La normalizacion reduce traslacion y tamano, pero no corrige perspectiva,
    rotacion ni distorsion de lente.
-8. La app aun no consume el modelo; la integracion es una fase posterior.
-9. No se ha hecho commit, push ni merge (el proyecto no es un repositorio Git).
+6. El Random Forest web devuelve `good` o `bad` por repeticion; no distingue
+   tipos de error, no es una evaluacion biomecanica continua ni una garantia de
+   seguridad.
+7. Los cambios quedan en el arbol de trabajo local; no se realizo commit, push
+   ni merge.
 
 ---
 

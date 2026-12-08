@@ -181,7 +181,11 @@ export default function Technique() {
       )))
     }
     classifySquat(bottom.vector).then(({ label, score }) => {
-      publish(score < 0.65 ? 'uncertain' : label === 'good' ? 'good' : 'review')
+      const status = score < 0.65 ? 'uncertain' : label === 'good' ? 'good' : 'review'
+      if (!mountedRef.current || resultsVersion.current !== version) return
+      setPoseResults((previous) => previous.map((result) => (
+        result.rep === rep ? { ...result, status, modelLabel: status === 'uncertain' ? null : label } : result
+      )))
     }).catch(() => publish('error'))
   }, [])
 
@@ -851,15 +855,18 @@ export default function Technique() {
   const exportVideoReport = () => {
     downloadDatasetJSON({
       video: videoFile.name,
-      modelo: 'Random Forest',
+      modelo: 'Random Forest con aumento sintético',
+      version_modelo: 'synthetic-aug-v1',
+      clases_modelo: ['bad', 'good'],
       alcance: 'Postura cerca del punto más bajo de cada repetición detectada.',
       completado: true,
       repeticiones_detectadas: poseResults.length,
       repeticiones_con_resultado: classifiedCount,
-      repeticiones: poseResults.map(({ rep, time, status }) => ({
+      repeticiones: poseResults.map(({ rep, time, status, modelLabel }) => ({
         numero: rep,
         segundos: Number(time.toFixed(3)),
         estado: status,
+        clase_modelo: modelLabel ?? null,
         resultado: POSE_RESULT_MESSAGES[status]
       }))
     }, 'smartfitness-resultados-video.json')
@@ -997,7 +1004,7 @@ export default function Technique() {
           {mode === MODES.SQUAT && (
             <Card className="pose-results">
               <h3>Postura por repetición</h3>
-              <p>Estimación experimental cerca del punto más bajo. Colócate de perfil y muestra el cuerpo completo.</p>
+              <p>Al terminar cada repetición, el modelo clasifica el fotograma del punto más bajo como Good o Bad. No distingue entre errores de espalda y talón ni califica toda la trayectoria. Colócate de perfil y muestra el cuerpo completo.</p>
               {videoFile && videoProgress !== null && (
                 <progress aria-label="Progreso del video" max="100" value={videoProgress} />
               )}
@@ -1011,9 +1018,9 @@ export default function Technique() {
               )}
               {poseResults.length ? (
                 <ol aria-live="polite">
-                  {[...poseResults].reverse().map(({ rep, time, status }) => (
-                    <li key={rep}>
-                      <b>Repetición {rep}</b>
+                {[...poseResults].reverse().map(({ rep, time, status, modelLabel }) => (
+                  <li key={rep} className={'pose-result-' + status}>
+                    <b>Repetición {rep}</b>
                       {videoFile && <button
                         type="button"
                         disabled={analysisStatus !== 'idle'}
@@ -1022,9 +1029,18 @@ export default function Technique() {
                           lastFrameRef.current = null
                           clearCanvas(canvasRef.current)
                         }}
-                        aria-label={'Ver fotograma de la repetición ' + rep}
-                      >{Math.floor(time / 60)}:{String(Math.floor(time % 60)).padStart(2, '0')}</button>}
-                      <span>{POSE_RESULT_MESSAGES[status]}</span>
+                      aria-label={'Ir al fotograma evaluado de la repetición ' + rep}
+                    >Ver {Math.floor(time / 60)}:{String(Math.floor(time % 60)).padStart(2, '0')}</button>}
+                    <span className="pose-result-status">{POSE_RESULT_MESSAGES[status]}</span>
+                    {status === 'review' && modelLabel === 'bad' && <small>Clasificación del modelo: Bad. Sugiere revisar la postura; no identifica la causa concreta.</small>}
+                    {status === 'review' && modelLabel === 'bad back' && <small>Clasificación sugerida por el modelo: Bad back (espalda).</small>}
+                    {status === 'review' && modelLabel === 'bad heel' && <small>Clasificación sugerida por el modelo: Bad heel (talón).</small>}
+                    {status === 'good' && <small>El modelo clasificó este fotograma como Good. Es una estimación del punto inferior, no una garantía de técnica correcta.</small>}
+                    {status === 'uncertain' && <small>El modelo no tuvo señal suficiente para asignar una etiqueta confiable.</small>}
+                    {status === 'unavailable' && <small>No se pudo analizar: faltó una pose válida en el punto más bajo.</small>}
+                    {status === 'error' && <small>No se pudo cargar el clasificador en este dispositivo.</small>}
+                    {status === 'pending' && <small>Evaluando el fotograma inferior de esta repetición…</small>}
+                    <small>Instante revisado: {Math.floor(time / 60)}:{String(Math.floor(time % 60)).padStart(2, '0')}</small>
                     </li>
                   ))}
                 </ol>
